@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="robots" content="noindex,nofollow"><!--rim-build--><script>(function(){var B="20261203-091942";try{var u=new URL(location.href);fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build-->
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#166534"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RIM AgroOvin"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM AgroOvin Connect</title>
+<meta name="description" content="RIM AgroOvin Connect : marché de moutons, annuaire des professionnels de l’élevage et services pour les éleveurs du Guidimakha.">
+<meta property="og:title" content="RIM AgroOvin Connect">
+<meta property="og:description" content="Élever aujourd’hui, nourrir demain. Annonces, professionnels et services pour la filière ovine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saidouba41.github.io/galam-rim-agro-ovin-connect/">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<link rel="stylesheet" href="css/portail.css?v=20261203-091942">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ill-sheep" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="82" ry="9" fill="#bfdcc6"/><g fill="#3b4a40"><rect x="72" y="94" width="8" height="30" rx="3.5"/><rect x="87" y="96" width="8" height="28" rx="3.5"/><rect x="113" y="96" width="8" height="28" rx="3.5"/><rect x="128" y="94" width="8" height="30" rx="3.5"/></g><g fill="#fff" stroke="#d6e4d9" stroke-width="1.5"><circle cx="66" cy="80" r="20"/><circle cx="92" cy="68" r="26"/><circle cx="122" cy="74" r="24"/><circle cx="104" cy="92" r="24"/><circle cx="80" cy="92" r="20"/></g><ellipse cx="154" cy="84" rx="16" ry="20" fill="#3b4a40"/><ellipse cx="137" cy="76" rx="10" ry="5" fill="#3b4a40" transform="rotate(-25 137 76)"/><ellipse cx="170" cy="76" rx="10" ry="5" fill="#3b4a40" transform="rotate(25 170 76)"/><circle cx="153" cy="64" r="11" fill="#fff" stroke="#d6e4d9" stroke-width="1.5"/><circle cx="148" cy="82" r="2.6" fill="#fff"/><circle cx="160" cy="82" r="2.6" fill="#fff"/></symbol>
+<symbol id="ill-market" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="70" ry="8" fill="#e8d9b5"/><circle cx="72" cy="48" r="15" fill="#e2552f"/><circle cx="104" cy="40" r="17" fill="#f0a02b"/><circle cx="134" cy="50" r="14" fill="#7cb342"/><path d="M60 62h80l-10 58H70z" fill="#176b42"/><path d="M60 62h80" stroke="#0f4a2e" stroke-width="6" stroke-linecap="round"/><path d="M82 76v34M100 76v34M118 76v34" stroke="#2e8b5b" stroke-width="5" stroke-linecap="round"/><path d="M70 62C70 30 130 30 130 62" fill="none" stroke="#0f4a2e" stroke-width="5"/></symbol>
+<symbol id="ill-directory" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="78" ry="8" fill="#c9e3cf"/><g fill="#a9d3b4"><circle cx="46" cy="60" r="16"/><path d="M18 118c0-24 14-36 28-36s28 12 28 36z"/><circle cx="154" cy="60" r="16"/><path d="M126 118c0-24 14-36 28-36s28 12 28 36z"/></g><circle cx="100" cy="48" r="21" fill="#176b42"/><path d="M62 122c0-34 17-50 38-50s38 16 38 50z" fill="#176b42"/><circle cx="100" cy="48" r="21" fill="none"/><path d="M92 50l5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ill-services" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="74" ry="8" fill="#d8dee9"/><circle cx="70" cy="68" r="38" fill="#176b42"/><rect x="64" y="46" width="12" height="44" rx="3" fill="#fff"/><rect x="48" y="62" width="44" height="12" rx="3" fill="#fff"/><g transform="rotate(40 138 70)"><rect x="132" y="30" width="12" height="82" rx="6" fill="#52606d"/><path d="M122 22a16 16 0 1 1 32 0v14h-8v-8h-16v8h-8z" fill="#52606d"/></g></symbol>
+<symbol id="ill-booking" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="72" ry="8" fill="#c9e3cf"/><rect x="42" y="22" width="116" height="98" rx="12" fill="#fff" stroke="#176b42" stroke-width="5"/><path d="M42 34a12 12 0 0 1 12-12h92a12 12 0 0 1 12 12v18H42z" fill="#176b42"/><rect x="64" y="12" width="9" height="24" rx="4" fill="#0f4a2e"/><rect x="127" y="12" width="9" height="24" rx="4" fill="#0f4a2e"/><path d="M72 88l18 18 40-42" fill="none" stroke="#2e9b5f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ill-account" viewBox="0 0 200 140"><circle cx="100" cy="68" r="58" fill="url(#g1)"/><rect x="66" y="22" width="68" height="100" rx="10" fill="#fff"/><circle cx="100" cy="58" r="13" fill="none" stroke="#2e9b5f" stroke-width="5"/><path d="M78 96c0-14 10-22 22-22s22 8 22 22z" fill="none" stroke="#2e9b5f" stroke-width="5" stroke-linejoin="round"/><rect x="86" y="108" width="28" height="5" rx="2.5" fill="#2e9b5f"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc34a"/><stop offset="1" stop-color="#1fa97a"/></linearGradient></defs></symbol>
+<symbol id="ill-chat" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="72" ry="8" fill="#d8dee9"/><path d="M34 30h92a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H78l-24 20V94H34a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12z" fill="#176b42"/><circle cx="56" cy="62" r="6" fill="#fff"/><circle cx="80" cy="62" r="6" fill="#fff"/><circle cx="104" cy="62" r="6" fill="#fff"/><path d="M146 58h20a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-6v16l-20-16h-30a12 12 0 0 1-12-12v-4h38a12 12 0 0 0 12-12z" fill="#a9d3b4"/></symbol>
+<symbol id="ill-client" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="72" ry="8" fill="#e8d9b5"/><path d="M54 52h92l8 68H46z" fill="#176b42"/><path d="M78 52c0-30 44-30 44 0" fill="none" stroke="#0f4a2e" stroke-width="7" stroke-linecap="round"/><path d="M100 70l7.4 15 16.6 2.4-12 11.7 2.8 16.5L100 107l-14.8 7.8 2.8-16.5-12-11.7 16.6-2.4z" fill="#f0c15a"/></symbol>
+<symbol id="ill-team" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="72" ry="8" fill="#d8dee9"/><rect x="40" y="86" width="22" height="34" rx="4" fill="#9fb1c4"/><rect x="72" y="62" width="22" height="58" rx="4" fill="#6d86a1"/><rect x="104" y="40" width="22" height="80" rx="4" fill="#3f5b78"/><path d="M158 24l28 10v22c0 20-12 34-28 42-16-8-28-22-28-42V34z" fill="#176b42"/><rect x="149" y="52" width="18" height="16" rx="3" fill="#fff"/><path d="M152 52v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" stroke-width="3"/></symbol>
+</defs></svg>
+<header>
+  <!-- LOGO DU SITE : remplacer plus tard par le logo officiel -->
+  <div class="brandrow"><img class="brandlogo" src="icons/emblem.png" alt="RIM AgroOvin" width="46" height="42"><div><div class="brand">RIM AgroOvin</div><div class="tagline">Élever aujourd’hui, nourrir demain</div></div></div>
+  <span id="notifBox"></span>
+</header>
+<main>
+  <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNavigation">☰ Menu</button>
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <nav class="main-nav" id="mainNavigation" aria-label="Navigation principale">
+    <button type="button" data-view="home" aria-current="page"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Accueil</button>
+    <button type="button" data-view="market"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg> Marketplace</button>
+    <button type="button" data-view="sheep"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Moutons</button>
+    <button type="button" data-view="directory"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Annuaire</button>
+    <button type="button" data-view="services"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg> Services</button>
+    <button type="button" data-view="messages"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg> Messagerie</button>
+    <button type="button" data-view="account"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg> Mon espace</button>
+    <a class="space-link" href="html/client.html"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5zM8 7a4 4 0 0 1 8 0"/></svg> Espace client</a>
+    <a class="space-link" href="html/equipe.html"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> Espace équipe</a>
+    <a class="space-link side-cta" href="#authCards" data-go="account">Se connecter / S’inscrire</a>
+  </nav>
+  <!-- ACCUEIL V28 : bandeau + cartes d'entrée + parcours -->
+  <section id="homeSearch" class="home-search">
+    <div class="home-banner"><div class="hb-txt"><h1>Élevage ovin en Mauritanie</h1><p>Moutons sélectionnés, éleveurs et services de confiance, au même endroit.</p></div></div>
+    <p class="home-hello">Bonjour 👋 Bienvenue chez RIM AgroOvin</p>
+    <form id="homeSearchForm" class="home-searchbox" role="search">
+      <input id="homeSearchInput" type="search" placeholder="Que cherchez-vous ? Un mouton, un service, un éleveur…" aria-label="Rechercher un mouton">
+      <div class="hs-row"><span class="hs-chips"><button type="button" data-go="sheep">🐑 Moutons</button><button type="button" data-go="market">🛒 Annonces</button><button type="button" data-go="directory">👥 Annuaire</button><button type="button" data-go="services">🧰 Services</button></span><button type="submit" class="hs-go" aria-label="Rechercher">Rechercher →</button></div>
+    </form>
+  </section>
+
+  <div id="viewBar" class="view-bar"><button type="button" id="viewBack" data-go="home">← Accueil</button><b id="viewTitle"></b></div>
+  <section id="homeCards" class="home-block">
+    <h2 class="home-title">Que souhaitez-vous faire ?</h2>
+    <div class="home-grid">
+      <a class="home-card" href="#sheep" data-go="sheep"><span class="hc-art t-sand hc-photo"><img src="img/carte-moutons.jpg" alt="Un mouton de notre élevage" loading="lazy" width="700" height="1244"></span><span class="hc-txt"><b>Voir les moutons</b><small>Choisissez un mouton dans le catalogue et envoyez votre demande de réservation.</small></span><span class="hc-btn">Voir le catalogue</span></a>
+      <a class="home-card" href="#market" data-go="market"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-market"/></svg></span><span class="hc-txt"><b>Marketplace</b><small>Parcourez ou publiez des annonces agropastorales : animaux, aliments, matériel.</small></span><span class="hc-btn">Parcourir les annonces</span></a>
+      <a class="home-card" href="#directory" data-go="directory"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-directory"/></svg></span><span class="hc-txt"><b>Annuaire</b><small>Trouvez éleveurs, vétérinaires et fournisseurs près de vous.</small></span><span class="hc-btn">Ouvrir l’annuaire</span></a>
+      <a class="home-card" href="#services" data-go="services"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-services"/></svg></span><span class="hc-txt"><b>Services</b><small>Demandez de l’aide ou proposez vos prestations aux éleveurs.</small></span><span class="hc-btn">Demander un service</span></a>
+      <a class="home-card" href="#sheepOrders" data-go="sheep" data-scroll="sheepOrders"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-booking"/></svg></span><span class="hc-txt"><b>Mes réservations</b><small>Suivez l’état de vos demandes, de la confirmation au retrait.</small></span><span class="hc-btn">Voir mes demandes</span></a>
+      <a class="home-card" href="html/client.html"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-client"/></svg></span><span class="hc-txt"><b>Espace client</b><small>Moutons exclusifs en avance, commandes et paiements. Réservé aux clients validés.</small></span><span class="hc-btn">Entrer dans l’espace client</span></a>
+    </div>
+  </section>
+
+  <section id="homeFarm" class="home-block">
+    <h2 class="home-title">Notre élevage</h2>
+    <p class="small" style="margin:-6px 0 12px">Quelques photos de nos animaux.</p>
+    <div class="sheep-gal farm-gal">
+      <img src="img/elevage-1.jpg" alt="Notre élevage : le troupeau" loading="lazy" decoding="async" width="720" height="1280">
+      <img src="img/elevage-2.jpg" alt="Notre élevage : moutons dans l'enclos" loading="lazy" decoding="async" width="720" height="1280">
+      <img src="img/elevage-3.jpg" alt="Notre élevage : mouton au pâturage" loading="lazy" decoding="async" width="800" height="1422">
+    </div>
+  </section>
+
+  <section id="homeHow" class="home-block">
+    <h2 class="home-title">Comment ça marche</h2>
+    <ol class="home-steps">
+      <li><b>1</b><span><strong>Créez votre compte</strong><small>Gratuit, avec votre numéro WhatsApp.</small></span></li>
+      <li><b>2</b><span><strong>Réservez un mouton</strong><small>Choisissez dans le catalogue et envoyez votre demande.</small></span></li>
+      <li><b>3</b><span><strong>Suivez et récupérez</strong><small>RIM AgroOvin confirme, vous êtes informé à chaque étape.</small></span></li>
+    </ol>
+  </section>
+
+  <section id="marketplacePublic" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Marketplace</h2><p class="small">Découvrez les annonces agropastorales disponibles en Mauritanie.</p></div><button class="secondary" id="refreshMarketBtn">Actualiser</button></div>
+    <div class="market-controls">
+      <input id="marketSearch" type="search" placeholder="Rechercher une annonce..." aria-label="Rechercher une annonce">
+      <select id="marketCategory"><option value="">Toutes les catégories</option><option>Ovins</option><option>Aliments &amp; Fourrage</option><option>Légumes &amp; Fruits</option><option>Produits agricoles</option><option>Matériel &amp; Intrants</option></select>
+      <input id="marketCity" type="search" placeholder="Ville / localité" aria-label="Filtrer par ville">
+    </div>
+    <div id="marketListings"><p class="small">Chargement des annonces...</p></div>
+    <div id="marketStatus" class="status"></div>
+  </section>
+
+  <section id="sheepSection" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">🐑 Moutons de RIM AgroOvin</h2><p class="small">Réservez nos moutons. Les clients validés voient en plus les moutons exclusifs.</p></div><button class="secondary" id="refreshSheepBtn" type="button">Actualiser</button></div>
+    <div id="sheepMember"></div><div id="sheepMsg"></div>
+    <div class="market-controls"><input id="sheepSearch" type="search" placeholder="Rechercher race, sexe…" aria-label="Rechercher un mouton"></div>
+    <div id="sheepGrid" class="sheep-grid"><p class="small">Chargement…</p></div>
+    <div id="sheepOrders"></div>
+  </section>
+
+  <section id="myFavorites" class="card"><div class="market-head"><div><h2 style="margin-bottom:5px">❤️ Mes favoris</h2><p class="small">Retrouvez les annonces enregistrées pour les consulter plus tard. Les favoris sont conservés sur cet appareil.</p></div><button class="secondary" id="showAllFavoritesBtn">Voir toutes les annonces</button></div><div id="favoriteListings"><p class="favorites-empty">Aucune annonce enregistrée pour le moment.</p></div></section>
+
+  <section id="professionalDirectory" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Annuaire agropastoral</h2><p class="small">Retrouvez les vendeurs et acteurs actuellement présents sur RIM AgroOvin Connect.</p></div><button class="secondary" id="refreshDirectoryBtn">Actualiser</button></div>
+    <p class="directory-intro">Un répertoire indépendant des annonces : trouvez des éleveurs, vétérinaires, fournisseurs, agriculteurs et prestataires de services en Mauritanie.</p>
+    <div class="directory-form">
+      <h3>Inscrire mon activité professionnelle</h3>
+      <p class="small">La demande est réservée aux membres connectés. Votre fiche sera publiée après vérification par l’équipe RIM AgroOvin.</p>
+      <div id="directoryLoginHint" class="notice">Connectez-vous à votre compte pour soumettre une fiche professionnelle.</div>
+      <form id="professionalForm" class="hidden">
+        <label>Nom complet / Nom de l’établissement</label><input id="proFullName" maxlength="120" required>
+        <label>Profession / Type d’activité</label>
+        <select id="proType" required>
+          <option value="">Choisir une activité</option><option>Éleveur</option><option>Vétérinaire</option><option>Fournisseur d’aliments & fourrage</option><option>Agriculteur</option><option>Prestataire de services</option><option>Commerçant de bétail</option><option>Technicien agricole</option><option>Autre professionnel</option>
+        </select>
+        <label>Description de l’activité</label><textarea id="proDescription" maxlength="1200" placeholder="Présentez vos services, produits ou spécialités..."></textarea>
+        <div class="grid"><div><label>Téléphone</label><input id="proPhone" type="tel" maxlength="30" required></div><div><label>WhatsApp (facultatif)</label><input id="proWhatsapp" type="tel" maxlength="30"></div></div>
+        <div class="grid"><div><label>Ville / Localité</label><input id="proCity" maxlength="100" required></div><div><label>Adresse / Zone d’intervention</label><input id="proAddress" maxlength="180"></div></div>
+        <button type="submit">Soumettre ma fiche</button>
+      </form>
+      <div id="professionalFormStatus" class="status"></div>
+    </div>
+    <div class="directory-controls"><input id="directorySearch" type="search" placeholder="Rechercher un nom, métier ou service"><select id="directoryCategory"><option value="">Toutes les activités</option><option>Éleveur</option><option>Vétérinaire</option><option>Fournisseur d’aliments & fourrage</option><option>Agriculteur</option><option>Prestataire de services</option><option>Commerçant de bétail</option><option>Technicien agricole</option><option>Autre professionnel</option></select><input id="directoryCity" type="search" placeholder="Ville / localité"></div>
+    <div id="directoryCards"><p class="small">Chargement de l’annuaire...</p></div><div id="directoryStatus" class="status"></div>
+  </section>
+
+  <section class="card" id="serviceRequests">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Demandes de services & prestations</h2><p class="small">Trouvez une aide professionnelle ou publiez un besoin pour votre élevage ou votre activité agricole.</p></div><button class="secondary" id="refreshServicesBtn">Actualiser</button></div>
+    <div class="service-form"><h3 style="color:var(--green);margin-top:0">Publier une demande</h3><p class="small">Connectez-vous pour décrire votre besoin. Votre demande sera visible par les professionnels et membres autorisés de la plateforme.</p>
+      <div id="serviceLoginHint" class="notice">La publication est réservée aux membres connectés.</div>
+      <form id="serviceRequestForm" class="hidden">
+        <label>Type de service recherché</label><select id="serviceCategory" required><option value="">Choisir un service</option><option>Soins vétérinaires</option><option>Vaccination / déparasitage</option><option>Alimentation animale</option><option>Transport d’animaux</option><option>Achat / vente de bétail</option><option>Construction / aménagement d’enclos</option><option>Conseil technique en élevage</option><option>Matériel et équipements</option><option>Travaux agricoles</option><option>Autre prestation</option></select>
+        <label>Titre de la demande</label><input id="serviceTitle" maxlength="140" required placeholder="Ex. Besoin de vaccination pour 25 ovins">
+        <label>Description du besoin</label><textarea id="serviceDescription" maxlength="1500" required placeholder="Précisez le besoin, la quantité, les délais et les détails utiles..."></textarea>
+        <div class="grid"><div><label>Ville / Localité</label><input id="serviceCity" maxlength="100" required></div><div><label>Budget estimatif (MRU, facultatif)</label><input id="serviceBudget" type="number" min="0" step="1"></div></div>
+        <label>Téléphone de contact</label><input id="servicePhone" type="tel" maxlength="30" required>
+        <button type="submit">Publier ma demande</button>
+      </form><div id="serviceFormStatus" class="status"></div>
+    </div>
+    <h3>Demandes disponibles</h3><p class="small">Les demandes ouvertes sont consultables par les membres connectés.</p>
+    <div class="service-controls"><input id="serviceSearch" type="search" placeholder="Rechercher un service ou un besoin"><select id="serviceFilter"><option value="">Tous les services</option><option>Soins vétérinaires</option><option>Vaccination / déparasitage</option><option>Alimentation animale</option><option>Transport d’animaux</option><option>Conseil technique en élevage</option><option>Travaux agricoles</option><option>Autre prestation</option></select></div>
+    <div id="serviceRequestList"><p class="small">Connectez-vous pour consulter les demandes.</p></div><div id="serviceListStatus" class="status"></div>
+    <h3 style="margin-top:25px">Mes demandes</h3><div id="myServiceRequests"><p class="small">Connectez-vous pour suivre vos demandes.</p></div>
+  </section>
+
+
+  <section class="card hidden" id="messagingSection">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">💬 Messagerie</h2><p class="small">Échangez directement avec les membres au sujet d'une demande ou d'une prestation.</p></div><button type="button" class="secondary" id="refreshMessagesBtn">Actualiser</button></div>
+    <div class="message-layout">
+      <div><h3>Mes conversations</h3><div id="conversationList" class="conversation-list"><p class="small" style="padding:12px">Chargement...</p></div><div id="messageStatus" class="status"></div></div>
+      <div class="chat-panel"><div id="chatHeading"><strong>Sélectionnez une conversation</strong><p class="small">Vos échanges privés apparaîtront ici.</p></div><div id="chatMessages" class="chat-messages"><p class="small">Aucune conversation sélectionnée.</p></div>
+        <form id="messageForm" class="chat-compose hidden"><textarea id="messageBody" maxlength="2000" required placeholder="Écrire un message..."></textarea><button type="submit">Envoyer</button></form>
+      </div>
+    </div>
+    <p class="small">Les messages sont privés entre les deux participants. N'envoyez pas de mot de passe ni d'informations sensibles.</p>
+  </section>
+
+  <section class="card hidden" id="recoveryPanel"><h2>Créer un nouveau mot de passe</h2><p class="small">Après avoir ouvert le lien reçu par email, choisis un nouveau mot de passe.</p><form id="recoveryPasswordForm"><label>Nouveau mot de passe</label><input id="recoveryPassword" type="password" minlength="8" required autocomplete="new-password"><label>Confirmer le mot de passe</label><input id="recoveryPasswordConfirm" type="password" minlength="8" required autocomplete="new-password"><button type="submit">Enregistrer le nouveau mot de passe</button></form><div id="recoveryPasswordStatus" class="status"></div></section>
+
+  <div class="sessionbar" id="sessionBar">Session ouverte : <strong id="sessionEmail"></strong> <button class="secondary" id="logoutBtn">Se déconnecter</button></div>
+
+  <section class="grid" id="authCards">
+    <div class="card"><h2>Créer un compte</h2><p class="small">Inscris-toi pour publier tes annonces.</p>
+      <form id="signupForm">
+        <label>Nom complet</label><input id="signupName" required autocomplete="name">
+        <label>Téléphone</label><input id="signupPhone" autocomplete="tel">
+        <label>Ville</label><input id="signupCity" placeholder="Ex. Sélibabi">
+        <label>Type de compte</label><select id="signupRole" required><option value="">Choisir ton profil</option><option value="Acheteur">Acheteur</option><option value="Éleveur">Éleveur</option><option value="Fournisseur">Fournisseur</option><option value="Agriculteur">Agriculteur</option><option value="Vétérinaire">Vétérinaire</option><option value="Prestataire de services">Prestataire de services</option></select>
+        <label>Email</label><input id="signupEmail" type="email" required autocomplete="email">
+        <label>Mot de passe</label><input id="signupPassword" type="password" required minlength="6" autocomplete="new-password">
+        <button class="wide" type="submit">Créer mon compte</button>
+      </form><div id="signupStatus" class="status"></div>
+    </div>
+    <div class="card"><h2>Connexion</h2><p class="small">Tu as déjà un compte ? Connecte-toi.</p>
+      <form id="loginForm">
+        <label>Email</label><input id="loginEmail" type="email" required autocomplete="email">
+        <label>Mot de passe</label><input id="loginPassword" type="password" required autocomplete="current-password">
+        <button class="wide" type="submit">Se connecter</button>
+      </form><div id="loginStatus" class="status"></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--green);font-weight:600">Mot de passe oublié ?</summary>
+        <form id="resetRequestForm" style="margin-top:10px"><label>Adresse email du compte</label><input id="resetEmail" type="email" required autocomplete="email"><button type="submit" class="secondary">Recevoir un lien de réinitialisation</button></form><div id="resetRequestStatus" class="status"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card hidden" id="memberArea"><h2>Mon espace membre</h2><p class="small">Tes annonces seront soumises à validation avant leur affichage public.</p>
+  <div class="card" style="margin:12px 0"><h3 style="color:var(--green);margin-top:0">Sécurité du compte</h3><p class="small">Change ton mot de passe depuis une session ouverte.</p><form id="changePasswordForm"><label>Nouveau mot de passe</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label>Confirmer le nouveau mot de passe</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">Mettre à jour le mot de passe</button></form><div id="changePasswordStatus" class="status"></div><p class="small">Ton adresse de connexion actuelle : <strong id="accountEmailLabel"></strong></p></div>
+  <div class="notice">Photos : JPG, PNG ou WebP, 2 Mo maximum par photo.</div>
+  <div class="card notification-card" style="margin-top:16px;margin-bottom:0"><div class="market-head"><div><h3 style="color:var(--green);margin:0">🔔 Mes notifications & suivi</h3><p class="small">Retrouve ici l’état de tes annonces et les informations importantes liées à tes publications.</p></div><button type="button" class="secondary" id="refreshNotificationsBtn">Actualiser</button></div><div id="notificationSummary" class="notice">Chargement du suivi…</div><div id="notificationList"><p class="small">Les informations apparaîtront après le chargement de tes annonces.</p></div><p class="small">Ces alertes sont générées à partir des statuts actuellement enregistrés dans Supabase. Il ne s’agit pas encore de notifications push ou d’alertes instantanées.</p></div>
+  <div class="card" style="margin-top:16px;margin-bottom:0"><h3 style="color:var(--green);margin-top:0">Mon profil vendeur</h3><p class="small">Maintiens tes coordonnées et ton type d’activité à jour pour faciliter les échanges. Le type de compte décrit ton activité ; il ne donne aucun droit d’administration.</p><form id="profileForm"><label>Nom complet</label><input id="profileName" required maxlength="100"><label>Téléphone</label><input id="profilePhone" type="tel" maxlength="30"><label>Ville / Localité</label><input id="profileCity" maxlength="100"><label>Type de compte</label><select id="profileRole"><option value="Acheteur">Acheteur</option><option value="Éleveur">Éleveur</option><option value="Fournisseur">Fournisseur</option><option value="Agriculteur">Agriculteur</option><option value="Vétérinaire">Vétérinaire</option><option value="Prestataire de services">Prestataire de services</option></select><button type="submit">Enregistrer mon profil</button></form><div id="profileStatus" class="status"></div></div></section>
+
+  <section class="card hidden" id="publishCard"><h2>Publier une annonce</h2>
+    <form id="listingForm">
+      <label>Catégorie</label><select id="listingCategory" required>
+        <option value="">Choisir une catégorie</option>
+        <option>Ovins</option><option>Aliments &amp; Fourrage</option><option>Légumes &amp; Fruits</option><option>Produits agricoles</option><option>Matériel &amp; Intrants</option>
+      </select>
+      <label>Titre</label><input id="listingTitle" maxlength="120" required placeholder="Ex. Bélier mauritanien à vendre">
+      <label>Description</label><textarea id="listingDescription" placeholder="Caractéristiques, quantité, état du produit..."></textarea>
+      <div class="grid"><div><label>Prix (MRU)</label><input id="listingPrice" type="number" min="0" step="1" required></div><div><label>Ville / Localité</label><input id="listingCity" required placeholder="Ex. Sélibabi"></div></div>
+      <label>Téléphone de contact</label><input id="listingPhone" type="tel">
+      <label>Photos (facultatif)</label><input id="listingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="small">Les photos seront stockées dans le bucket public animal-photos.</p>
+      <button class="wide" id="publishBtn" type="submit">Publier mon annonce</button>
+    </form><div id="listingStatus" class="status"></div>
+  </section>
+
+  <section class="card hidden" id="myListingsCard"><h2>Mon espace vendeur</h2><p class="small">Suivez vos publications, modifiez-les et gérez leur disponibilité.</p><div id="sellerSummary" class="grid"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="secondary seller-filter" data-filter="all">Toutes</button><button class="secondary seller-filter" data-filter="pending">En attente</button><button class="secondary seller-filter" data-filter="approved">Approuvées</button><button class="secondary seller-filter" data-filter="rejected">Rejetées</button><button class="secondary seller-filter" data-filter="sold">Vendues</button></div><button class="secondary" id="refreshListingsBtn">Actualiser</button><div id="myListings"><p class="small">Chargement...</p></div><div id="sellerStatus" class="status"></div></section>  <section class="card admin-panel hidden" id="adminPanel">
+    <div class="admin-top"><div><h2>Administration RIM AgroOvin Connect</h2><p class="small">Espace réservé aux membres autorisés de l’équipe.</p></div><button class="secondary" id="refreshAdminBtn">Actualiser</button></div>
+    <div class="grid" id="adminStats"></div>
+    <h3>Annonces à modérer</h3><div id="pendingListings"><p class="small">Chargement...</p></div>
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:24px 0">
+    <h3>Demandes d’inscription à l’annuaire professionnel</h3>
+    <p class="small">Les fiches en attente peuvent être approuvées ou rejetées par un administrateur autorisé.</p>
+    <div id="pendingProfessionals"><p class="small">Chargement...</p></div>
+    <div id="directoryAdminStatus" class="status"></div>
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:24px 0"><h3>Demandes de services à suivre</h3><div id="adminServiceRequests"><p class="small">Chargement...</p></div><div id="adminServiceStatus" class="status"></div>
+    <div id="adminStatus" class="status"></div>
+  </section>
+</main>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation rapide">
+  <button type="button" data-target-view="home" aria-label="Accueil"><span>⌂</span><small>Accueil</small></button>
+  <button type="button" data-target-view="market" aria-label="Marketplace"><span>🛒</span><small>Marché</small></button>
+  <button type="button" data-target-view="sheep" aria-label="Moutons"><span>🐑</span><small>Moutons</small></button>
+  <button type="button" data-target-view="account" aria-label="Mon espace"><span>👤</span><small>Mon espace</small></button>
+  <button type="button" id="bottomMoreBtn" aria-label="Plus de rubriques"><span>☰</span><small>Plus</small></button>
+</nav>
+<footer>RIM AgroOvin Connect · Élever aujourd’hui, nourrir demain</footer>
+
+<div id="listingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détails de l'annonce" onclick="if(event.target===this)closeListingDetails()">
+ <div class="detail-modal"><button class="modal-close" onclick="closeListingDetails()" aria-label="Fermer">✕ Fermer</button><div id="listingDetailContent"></div></div>
+</div>
+<script src="js/config.js?v=20261203-091942"></script><script src="js/testbanner.js"></script>
+<script src="js/pwa.js?v=20261203-091942"></script>
+<script src="js/photos.js?v=20261203-091942"></script>
+<script src="js/confirmation.js?v=20261203-091942"></script>
+<script src="js/portail.js?v=20261203-091942"></script>
+<script src="js/lightbox.js?v=20261203-091942"></script>
+<script src="js/notifications.js?v=20261203-091942"></script>
+<script src="js/moutons.js?v=20261203-091942"></script>
+<script src="js/i18n.js?v=20261203-091942"></script>
+</body></html>

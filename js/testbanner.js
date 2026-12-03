@@ -1,0 +1,3 @@
+(function(){var b=document.createElement("div");b.textContent="ENVIRONNEMENT DE TEST · données fictives · rien n'est réel";
+b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#e67e22;color:#fff;text-align:center;font:700 12px system-ui;padding:5px 8px;pointer-events:none";
+document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(b);document.title="[TEST] "+document.title})})();
