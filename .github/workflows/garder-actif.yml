@@ -10,7 +10,8 @@ jobs:
     steps:
       - name: Requête vers Supabase
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" "https://yxvfmigqkcbiodtgjooi.supabase.co/rest/v1/rim_catalogue_public?select=id&limit=1" -H "apikey: sb_publishable_Xp3rhQbII8gAXxVaJPuRKg_bPEJBnCm")
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://ekonydraybfavecbrnch.supabase.co/rest/v1/rim_catalogue_public?select=id&limit=1" -H "apikey: sb_publishable_Ldr5NBe7fqzUc95_RRX53w_M6fSmTCc")
           echo "Réponse : $code"
           test "$code" = "200"
+
           
