@@ -44,7 +44,7 @@ window.rimSub=(function(){
    <form id="subForm" class="form"><label>Moyen utilisé</label><select id="subMethod" required>${methods.map(m=>`<option value="${m.id}">${esc(m.label)}</option>`).join('')}</select>
    <label>Référence ou numéro de transaction (facultatif)</label><input id="subRef" maxlength="120">
    <label>Capture d’écran ou photo du reçu</label><input id="subProof" type="file" accept="image/jpeg,image/png,image/webp" required>
-   <button id="subSend">J’ai payé : envoyer ma capture</button></form>`;
+   <button id="subSend">J’ai payé : envoyer ma capture</button><p class="small" style="margin:8px 0 0"><a href="conditions.html">Conditions d’abonnement</a></p></form>`;
   }
   const hist=pays.length?`<h3 style="margin:14px 0 6px">Mes paiements</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Formule</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${dt(p.created_at)}</td><td>${esc(PLAN[p.plan]||p.plan)}</td><td>${mru(p.amount)}</td><td>${esc(p.method_label)}</td><td><span class="pill">${esc(ST[p.status]||p.status)}</span>${p.status==='rejected'&&p.note?`<br><span class="muted">${esc(p.note)}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'';
   box.innerHTML=`<div class="pane" style="margin:0">${st}${form}${hist}</div>`;
