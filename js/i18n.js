@@ -11,7 +11,7 @@
  'Se connecter / S’inscrire':'تسجيل الدخول / إنشاء حساب','Se connecter':'تسجيل الدخول','Supprimer mon compte':'حذف حسابي','Se déconnecter':'تسجيل الخروج','Connexion':'تسجيل الدخول','Créer un compte':'إنشاء حساب',
  'Créer mon compte':'إنشاء حسابي','Créez votre compte':'أنشئ حسابك','Session ouverte :':'جلسة مفتوحة :','Email':'البريد الإلكتروني','Mot de passe':'كلمة المرور','Mot de passe oublié ?':'نسيت كلمة المرور؟',
  'Nom complet':'الاسم الكامل','Téléphone':'الهاتف','Ville':'المدينة','Description':'الوصف','Envoyer':'إرسال','Actualiser':'تحديث','Rechercher':'بحث','Rechercher →':'بحث ←',
- 'Bonjour 👋 Bienvenue chez RIM AgroOvin':'مرحبًا 👋 أهلاً بكم في RIM AgroOvin','Que cherchez-vous ? Un mouton, un service, un éleveur…':'عمّ تبحث؟ خروف، خدمة، مربٍّ…',
+ 'Bienvenue chez RIM AgroOvin':'أهلاً بكم في RIM AgroOvin','Que cherchez-vous ? Un mouton, un service, un éleveur…':'عمّ تبحث؟ خروف، خدمة، مربٍّ…',
  'Que souhaitez-vous faire ?':'ماذا تريد أن تفعل؟','Comment ça marche':'كيف يعمل','Élever aujourd’hui, nourrir demain':'نربّي اليوم لنُطعم الغد',
  'RIM AgroOvin Connect · Élever aujourd’hui, nourrir demain':'RIM AgroOvin Connect · نربّي اليوم لنُطعم الغد',
  'Voir les moutons':'عرض الأغنام','Voir le catalogue':'عرض الكتالوج','Réservez un mouton':'احجز خروفًا','Suivez et récupérez':'تابع واستلم',
